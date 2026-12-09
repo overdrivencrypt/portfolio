@@ -87,8 +87,12 @@ nav a:hover{opacity:1}
 .tile{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--img) center/cover no-repeat,linear-gradient(135deg,#3d3393,#1d1650);transition:transform .25s,border-color .25s}
 .tile:hover{transform:translateY(-4px);border-color:var(--orange)}
 .thumbs .tile{aspect-ratio:16/9}
-.graphics .tile{aspect-ratio:1/1}
-.tile figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .9rem .7rem;font-size:.85rem;font-weight:500;background:linear-gradient(transparent,rgba(10,6,30,.85))}
+.graphics .tile{aspect-ratio:5/7}
+a.tile{display:block;color:#fff;text-decoration:none}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile figcaption,.tile .cap{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:1.6rem .9rem .7rem;font-size:.85rem;font-weight:500;background:linear-gradient(transparent,rgba(10,6,30,.85))}
+.tile .cap i{font-style:normal;color:var(--orange);opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
+.tile:hover .cap i,.tile:focus-visible .cap i{opacity:1;transform:none}
 .work-list{display:flex;flex-direction:column;gap:1.2rem}
 .work-card{background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:inherit;transition:background .3s,transform .2s}
 .work-card:hover{background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transform:translateY(-2px)}
@@ -191,7 +195,7 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:4rem 0 3rem;text-align
         </div>
       </div>
       <div class="hero-img-wrapper">
-        <img src="adamya.png" alt="Adamya Pratik" class="hero-img">
+        <img src="adam.png" alt="Adamya Pratik" class="hero-img">
       </div>
       <div class="hero-right">
         <a href="https://www.linkedin.com/in/adamya-pratik-undefined-536945383/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
@@ -271,10 +275,10 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:4rem 0 3rem;text-align
       <h3>Graphic design</h3>
       <p>Logos, posters and social media creatives.</p>
       <div class="gallery graphics">
-        <figure class="tile" style="--img:url('graphic-1.jpg')"><figcaption>Project 1: add title</figcaption></figure>
-        <figure class="tile" style="--img:url('graphic-2.jpg')"><figcaption>Project 2: add title</figcaption></figure>
-        <figure class="tile" style="--img:url('graphic-3.jpg')"><figcaption>Project 3: add title</figcaption></figure>
-        <figure class="tile" style="--img:url('graphic-4.jpg')"><figcaption>Project 4: add title</figcaption></figure>
+        <a class="tile" href="https://pin.it/4b6iV0JJl" target="_blank" rel="noopener"><img src="suits.png" alt="Suits poster" loading="lazy"><span class="cap">Suits <i>↗</i></span></a>
+        <a class="tile" href="https://pin.it/312P4KC5J" target="_blank" rel="noopener"><img src="don-toliver.png" alt="Don Toliver poster" loading="lazy"><span class="cap">Don Toliver <i>↗</i></span></a>
+        <a class="tile" href="https://pin.it/3sxwH8Bbr" target="_blank" rel="noopener"><img src="nanku-sharma.png" alt="Nanku Sharma poster" loading="lazy"><span class="cap">Nanku Sharma <i>↗</i></span></a>
+        <a class="tile" href="https://pin.it/5wyX1H5Dx" target="_blank" rel="noopener"><img src="arpit-bala.png" alt="Arpit Bala poster" loading="lazy"><span class="cap">Arpit Bala <i>↗</i></span></a>
       </div>
     </div>
 
