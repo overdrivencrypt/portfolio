@@ -82,17 +82,30 @@ nav a:hover{opacity:1}
 .work-group h3{font-size:1.5rem;font-weight:700;margin-bottom:.4rem}
 .work-group>p{opacity:.75;margin-bottom:1.5rem}
 .gallery{display:grid;gap:1.2rem}
-.gallery.thumbs{grid-template-columns:repeat(3,1fr)}
 .gallery.graphics{grid-template-columns:repeat(4,1fr)}
 .tile{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--img) center/cover no-repeat,linear-gradient(135deg,#3d3393,#1d1650);transition:transform .25s,border-color .25s}
 .tile:hover{transform:translateY(-4px);border-color:var(--orange)}
-.thumbs .tile{aspect-ratio:16/9}
 .graphics .tile{aspect-ratio:5/7}
 a.tile{display:block;color:#fff;text-decoration:none}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .tile figcaption,.tile .cap{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:1.6rem .9rem .7rem;font-size:.85rem;font-weight:500;background:linear-gradient(transparent,rgba(10,6,30,.85))}
 .tile .cap i{font-style:normal;color:var(--orange);opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
 .tile:hover .cap i,.tile:focus-visible .cap i{opacity:1;transform:none}
+.slider{max-width:980px;margin:0 auto}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;border:1px solid var(--line)}
+.slides::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;display:block;color:#fff;background:linear-gradient(135deg,#3d3393,#1d1650)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide::after{content:"↗";position:absolute;top:12px;right:14px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:#1a1240;font-weight:700;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
+.slide:hover::after,.slide:focus-visible::after{opacity:1;transform:none}
+.slider-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
+.slider-info{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center}
+.slider-title{font-weight:600}
+.nav{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.nav:hover{background:var(--purple);transform:translateY(-2px)}
+.dots{display:flex;gap:.6rem}
+.dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.4)}
 .more-row{margin-top:2rem;text-align:center}
 .more-btn{padding:.7rem 2.6rem;font-size:1rem}
 .work-list{display:flex;flex-direction:column;gap:1.2rem}
@@ -133,7 +146,6 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:4rem 0 3rem;text-align
 @media(max-width:900px){
  .services{grid-template-columns:1fr;gap:2.5rem}
  .service,.service:first-child{padding:0;border-left:0}
- .gallery.thumbs{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:768px){
  .container{padding:0 1.5rem}
@@ -153,7 +165,7 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:4rem 0 3rem;text-align
  .hero-left{text-align:center;margin-bottom:0;max-width:none}
  .btn-row{justify-content:center}
  nav{gap:.9rem;font-size:.8rem;padding-left:90px}
- .gallery.thumbs,.gallery.graphics{grid-template-columns:1fr}
+ .gallery.graphics{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -262,14 +274,22 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:4rem 0 3rem;text-align
   <div class="container wrap">
     <h2 class="title-left">Recent work</h2>
 
-    <!-- Swap each --img path for your own file. Missing images fall back to the purple placeholder. -->
     <div class="work-group">
-      <h3>Thumbnails</h3>
-      <p>YouTube thumbnails designed for clicks.</p>
-      <div class="gallery thumbs">
-        <figure class="tile" style="--img:url('thumb-1.jpg')"><figcaption>Thumbnail 1: add title</figcaption></figure>
-        <figure class="tile" style="--img:url('thumb-2.jpg')"><figcaption>Thumbnail 2: add title</figcaption></figure>
-        <figure class="tile" style="--img:url('thumb-3.jpg')"><figcaption>Thumbnail 3: add title</figcaption></figure>
+      <h3>Landscape posters</h3>
+      <p>Widescreen movie and show posters.</p>
+      <div class="slider">
+        <div class="slides">
+          <a class="slide" href="https://pin.it/6a2a2znal" target="_blank" rel="noopener" data-title="Zindagi Na Milegi Dobara"><img src="Znmd.png" alt="Zindagi Na Milegi Dobara poster"></a>
+          <a class="slide" href="https://in.pinterest.com/pin/871868809135930391/" target="_blank" rel="noopener" data-title="Better Call Saul"><img src="better call saul.png" alt="Better Call Saul poster" loading="lazy"></a>
+        </div>
+        <div class="slider-bar">
+          <button class="nav" data-dir="-1" aria-label="Previous slide">‹</button>
+          <div class="slider-info">
+            <span class="slider-title">Zindagi Na Milegi Dobara</span>
+            <div class="dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+          </div>
+          <button class="nav" data-dir="1" aria-label="Next slide">›</button>
+        </div>
       </div>
     </div>
 
@@ -353,6 +373,21 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   },{rootMargin:'-30% 0px -50% 0px',threshold:0});
   document.querySelectorAll('#home,#about,#services,#work,#gigs').forEach(s=>io.observe(s));
+
+  const track=document.querySelector('.slides');
+  if(track){
+    const slides=[...track.children],dotBtns=[...document.querySelectorAll('.dots button')],title=document.querySelector('.slider-title');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cur=()=>Math.round(track.scrollLeft/track.clientWidth);
+    const go=i=>track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'});
+    track.addEventListener('scroll',()=>{
+      const i=cur();
+      dotBtns.forEach((d,n)=>d.classList.toggle('on',n===i));
+      title.textContent=slides[i]?.dataset.title||'';
+    },{passive:true});
+    document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go((cur()+Number(b.dataset.dir)+slides.length)%slides.length)));
+    dotBtns.forEach((d,n)=>d.addEventListener('click',()=>go(n)));
+  }
 });
 </script>
 </body>
